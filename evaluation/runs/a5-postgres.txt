@@ -1,0 +1,160 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.8, pytest-8.4.2, pluggy-1.7.0 -- D:\practice-desk\practice-desk\.venv-local\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\practice-desk\practice-desk\backend
+plugins: anyio-4.16.0
+collecting ... collected 75 items
+
+tests/test_authz.py::test_signup_creates_an_isolated_firm_and_owner_membership PASSED [  1%]
+tests/test_authz.py::test_workspace_access_denies_unassigned_same_firm_accountant PASSED [  2%]
+tests/test_authz.py::test_client_member_can_only_access_assigned_workspace PASSED [  4%]
+tests/test_authz.py::test_cross_firm_member_is_not_told_another_firm_exists PASSED [  5%]
+tests/test_authz.py::test_authentication_and_invalid_token_are_rejected PASSED [  6%]
+tests/test_authz.py::test_duplicate_signup_is_a_conflict PASSED          [  8%]
+tests/test_authz.py::test_invitation_signup_joins_only_invited_firm_and_is_one_time PASSED [  9%]
+tests/test_authz.py::test_invitation_email_must_match PASSED             [ 10%]
+tests/test_authz.py::test_existing_user_can_accept_an_invitation PASSED  [ 12%]
+tests/test_authz.py::test_login_issues_a_token_and_rejects_bad_password PASSED [ 13%]
+tests/test_authz.py::test_upload_validation_dedup_status_and_cross_client_isolation PASSED [ 14%]
+tests/test_authz.py::test_duplicate_across_firm_is_separate_document PASSED [ 16%]
+tests/test_authz.py::test_invalid_magic_bytes_and_corrupt_pdf_are_rejected PASSED [ 17%]
+tests/test_citations.py::test_original_page_highlights_and_tenant_authorization[01_text_invoice.pdf-application/pdf] PASSED [ 18%]
+tests/test_citations.py::test_original_page_highlights_and_tenant_authorization[03_scanned_invoice.png-image/png] PASSED [ 20%]
+tests/test_config.py::test_project_env_file_is_optional PASSED           [ 21%]
+tests/test_config.py::test_default_loader_reads_project_root_and_process_env_wins PASSED [ 22%]
+tests/test_config.py::test_embedding_provider_and_single_process_worker_settings PASSED [ 24%]
+tests/test_config.py::test_invalid_embedding_provider_is_rejected PASSED [ 25%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[01_Juniper_Transit/01_steel_tax_invoice.pdf-2] PASSED [ 26%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[01_Juniper_Transit/02_timber_handwritten_scan.pdf-2] PASSED [ 28%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[01_Juniper_Transit/03_safety_footwear_invoice.pdf-1] PASSED [ 29%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/01_steel_distributor_invoice.pdf-2] PASSED [ 30%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/02_credit_note_with_original_reference.pdf-1] PASSED [ 32%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/03_manufacturer_registration_scan.pdf-1] PASSED [ 33%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/04_GST_sectionwise_invoice_register.pdf-7] PASSED [ 34%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[03_Cedar_Fulfilment/01_cold_chain_service_notice.pdf-2] PASSED [ 36%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[03_Cedar_Fulfilment/02_vendor_agreement_24_pages.pdf-24] PASSED [ 37%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[03_Cedar_Fulfilment/03_mixed_packet_handwritten_receiving_log.pdf-2] PASSED [ 38%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[04_OCR_And_Recovery/01_text_invoice.pdf-1] PASSED [ 40%]
+tests/test_extraction.py::test_fixture_raster_images_ocr_or_return_review_flag_when_unavailable[04_OCR_And_Recovery/03_scanned_invoice.png-image/png] PASSED [ 41%]
+tests/test_extraction.py::test_fixture_raster_images_ocr_or_return_review_flag_when_unavailable[04_OCR_And_Recovery/timber_invoice_handwritten_page.png-image/png] PASSED [ 42%]
+tests/test_extraction.py::test_fixture_raster_images_ocr_or_return_review_flag_when_unavailable[04_OCR_And_Recovery/timber_invoice_handwritten_rotated.jpg-image/jpeg] PASSED [ 44%]
+tests/test_extraction.py::test_damaged_pdf_never_produces_successful_extraction PASSED [ 45%]
+tests/test_extraction.py::test_invoice_mismatch_is_reported_without_silent_correction PASSED [ 46%]
+tests/test_extraction.py::test_negative_credit_amount_is_not_changed_to_positive PASSED [ 48%]
+tests/test_extraction.py::test_currency_symbol_without_capture_group_is_parsed PASSED [ 49%]
+tests/test_extraction.py::test_authorized_json_export_and_cross_firm_denial PASSED [ 50%]
+tests/test_members.py::test_member_management_roles_and_immediate_revocation PASSED [ 52%]
+tests/test_members.py::test_member_scope_and_client_assignment_limit PASSED [ 53%]
+tests/test_members.py::test_invitation_listing_and_revocation PASSED     [ 54%]
+tests/test_members.py::test_supabase_anonymous_role_cannot_read_app_tables PASSED [ 56%]
+tests/test_postgres.py::test_skip_locked_claims_another_job PASSED       [ 57%]
+tests/test_postgres.py::test_concurrent_firm_slot_cap PASSED             [ 58%]
+tests/test_postgres.py::test_round_robin_fairness PASSED                 [ 60%]
+tests/test_postgres.py::test_expired_attempt_budget_and_stale_owner PASSED [ 61%]
+tests/test_postgres.py::test_atomic_index_visibility_and_idempotent_processing PASSED [ 62%]
+tests/test_postgres.py::test_live_api_and_background_worker PASSED       [ 64%]
+tests/test_postgres.py::test_concurrent_documents_preserve_both_index_increments PASSED [ 65%]
+tests/test_retrieval.py::test_clause_chunks_preserve_pages_and_neighbor_context PASSED [ 66%]
+tests/test_retrieval.py::test_rrf_combines_lexical_and_vector_rankings PASSED [ 68%]
+tests/test_retrieval.py::test_embeddings_keep_model_identity_and_reject_mixed_vectors PASSED [ 69%]
+tests/test_retrieval.py::test_gemini_embedding_uses_query_format_and_model PASSED [ 70%]
+tests/test_retrieval.py::test_gemini_embedding_without_key_is_unavailable PASSED [ 72%]
+tests/test_retrieval.py::test_embedding_model_initialization_is_single_flight PASSED [ 73%]
+tests/test_retrieval.py::test_api_worker_lifecycle_is_controlled_by_setting PASSED [ 74%]
+tests/test_retrieval.py::test_indexing_keeps_chunks_when_embeddings_are_unavailable PASSED [ 76%]
+tests/test_retrieval.py::test_chat_labels_keyword_only_fallback_when_query_embedding_fails PASSED [ 77%]
+tests/test_retrieval.py::test_extract_route_reindexes_embeddings_from_an_old_model PASSED [ 78%]
+tests/test_retrieval.py::test_conflict_detection_reports_both_document_citations PASSED [ 80%]
+tests/test_retrieval.py::test_chat_ready_document_citation_and_no_answer PASSED [ 81%]
+tests/test_retrieval.py::test_call_gemini_uses_default_model PASSED      [ 82%]
+tests/test_retrieval.py::test_chat_returns_explicit_extractive_fallback_on_gemini_failure[invalid-key] PASSED [ 84%]
+tests/test_retrieval.py::test_chat_returns_explicit_extractive_fallback_on_gemini_failure[timeout] PASSED [ 85%]
+tests/test_retrieval.py::test_chat_filters_unretrieved_gemini_citation_ids PASSED [ 86%]
+tests/test_retrieval.py::test_chat_history_cross_firm_is_denied PASSED   [ 88%]
+tests/test_retrieval.py::test_repeat_chat_cache_hit_and_document_removal_invalidation PASSED [ 89%]
+tests/test_retrieval.py::test_original_document_link_is_tenant_authorized PASSED [ 90%]
+tests/test_search_cache.py::test_cache_key_is_tenant_scoped_and_index_versioned PASSED [ 92%]
+tests/test_search_cache.py::test_cache_enforces_lru_bound_and_ttl PASSED [ 93%]
+tests/test_worker.py::test_transient_failure_retries_then_recovers PASSED [ 94%]
+tests/test_worker.py::test_extraction_is_idempotent_on_retry PASSED      [ 96%]
+tests/test_worker.py::test_stale_processing_lease_is_reclaimed PASSED    [ 97%]
+tests/test_worker.py::test_corrupt_document_fails_boundedly_without_blocking PASSED [ 98%]
+tests/test_worker.py::test_per_firm_claim_cap PASSED                     [100%]
+
+============================== warnings summary ===============================
+..\.venv-local\lib\site-packages\fastapi\telemetry\_api.py:10
+  D:\practice-desk\practice-desk\.venv-local\lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+..\.venv-local\lib\site-packages\fastapi\testclient.py:1
+  D:\practice-desk\practice-desk\.venv-local\lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_authz.py::test_signup_creates_an_isolated_firm_and_owner_membership
+  D:\practice-desk\practice-desk\.venv-local\lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+tests/test_authz.py::test_invalid_magic_bytes_and_corrupt_pdf_are_rejected
+  D:\practice-desk\practice-desk\backend\app\api.py:507: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    data, content_type, page_count = await validator.read_and_validate(upload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== PASSES ====================================
+__________ test_signup_creates_an_isolated_firm_and_owner_membership __________
+---------------------------- Captured stderr setup ----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 4126e8402edb, create identity and client workspace schema
+INFO  [alembic.runtime.migration] Running upgrade  -> 4126e8402edb, create identity and client workspace schema
+INFO  [alembic.runtime.migration] Running upgrade 4126e8402edb -> c37aaaa7c3e3, add upload documents
+INFO  [alembic.runtime.migration] Running upgrade 4126e8402edb -> c37aaaa7c3e3, add upload documents
+INFO  [alembic.runtime.migration] Running upgrade c37aaaa7c3e3 -> 82a8eb43c224, add extraction outputs
+INFO  [alembic.runtime.migration] Running upgrade c37aaaa7c3e3 -> 82a8eb43c224, add extraction outputs
+INFO  [alembic.runtime.migration] Running upgrade 82a8eb43c224 -> b52f3564d4ad, add processing jobs
+INFO  [alembic.runtime.migration] Running upgrade 82a8eb43c224 -> b52f3564d4ad, add processing jobs
+INFO  [alembic.runtime.migration] Running upgrade b52f3564d4ad -> afdad2900274, add retrieval chunks and chat
+INFO  [alembic.runtime.migration] Running upgrade b52f3564d4ad -> afdad2900274, add retrieval chunks and chat
+INFO  [alembic.runtime.migration] Running upgrade afdad2900274 -> ba913f120a55, Keep app data behind the backend when deployed on Supabase.
+INFO  [alembic.runtime.migration] Running upgrade afdad2900274 -> ba913f120a55, Keep app data behind the backend when deployed on Supabase.
+_ test_original_page_highlights_and_tenant_authorization[01_text_invoice.pdf-application/pdf] _
+---------------------------- Captured stdout call -----------------------------
+CITATION_VIEWER=PASS; type=application/pdf; page=1; highlights=63; unauthorized=401/403/404; deleted=404
+_ test_original_page_highlights_and_tenant_authorization[03_scanned_invoice.png-image/png] _
+---------------------------- Captured stdout call -----------------------------
+CITATION_VIEWER=PASS; type=image/png; page=1; highlights=48; unauthorized=401/403/404; deleted=404
+____________ test_member_management_roles_and_immediate_revocation ____________
+---------------------------- Captured stdout call -----------------------------
+MEMBER_ROLES=PASS; escalation=403; owner/self protected; removal revokes existing session=404
+________________ test_member_scope_and_client_assignment_limit ________________
+---------------------------- Captured stdout call -----------------------------
+MEMBER_TENANT_SCOPE=PASS; client multi-workspace assignment=409
+___________________ test_invitation_listing_and_revocation ____________________
+---------------------------- Captured stdout call -----------------------------
+INVITATION_REVOKE=PASS; replay=404; listing contains no invitation secret
+_____________ test_supabase_anonymous_role_cannot_read_app_tables _____________
+---------------------------- Captured stdout call -----------------------------
+SUPABASE_RLS=PASS; anon role sees zero app rows even with SELECT grant
+_____________________ test_skip_locked_claims_another_job _____________________
+---------------------------- Captured stdout call -----------------------------
+SKIP_LOCKED=PASS; locked job bypassed by independent connection
+________________________ test_concurrent_firm_slot_cap ________________________
+---------------------------- Captured stdout call -----------------------------
+PER_FIRM_CONCURRENT_CAP=PASS; two workers, one active slot
+__________________________ test_round_robin_fairness __________________________
+---------------------------- Captured stdout call -----------------------------
+PER_FIRM_FAIRNESS=PASS; both eligible firms serviced
+_________________ test_expired_attempt_budget_and_stale_owner _________________
+---------------------------- Captured stdout call -----------------------------
+STALE_OWNER_FENCE=PASS; exhausted stale lease fails boundedly
+___________ test_atomic_index_visibility_and_idempotent_processing ____________
+---------------------------- Captured stdout call -----------------------------
+ATOMIC_INDEX_FLIP=PASS; IDEMPOTENT_REPROCESS=PASS
+_____________________ test_live_api_and_background_worker _____________________
+---------------------------- Captured stdout call -----------------------------
+POSTGRES_API_WORKER=PASS; upload=202; background status=Ready; health=200
+__________ test_concurrent_documents_preserve_both_index_increments ___________
+---------------------------- Captured stdout call -----------------------------
+CONCURRENT_INDEX_INCREMENTS=PASS; version advanced by 2
+================= 75 passed, 4 warnings in 516.32s (0:08:36) ==================

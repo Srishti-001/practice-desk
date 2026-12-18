@@ -1,0 +1,9 @@
+.env
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.db
+tests/
+ui_server.py
+prepare_ui_check.py
+verify.py

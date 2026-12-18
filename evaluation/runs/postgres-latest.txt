@@ -1,0 +1,171 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.8, pytest-8.4.2, pluggy-1.7.0 -- D:\practice-desk\practice-desk\.venv-local\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\practice-desk\practice-desk\backend
+plugins: anyio-4.16.0
+collecting ... collected 77 items
+
+tests/test_demo_scenarios.py::test_seven_real_fixture_demo_groups PASSED [  1%]
+tests/test_authz.py::test_signup_creates_an_isolated_firm_and_owner_membership PASSED [  2%]
+tests/test_authz.py::test_workspace_access_denies_unassigned_same_firm_accountant PASSED [  3%]
+tests/test_authz.py::test_client_member_can_only_access_assigned_workspace PASSED [  5%]
+tests/test_authz.py::test_cross_firm_member_is_not_told_another_firm_exists PASSED [  6%]
+tests/test_authz.py::test_authentication_and_invalid_token_are_rejected PASSED [  7%]
+tests/test_authz.py::test_duplicate_signup_is_a_conflict PASSED          [  9%]
+tests/test_authz.py::test_invitation_signup_joins_only_invited_firm_and_is_one_time PASSED [ 10%]
+tests/test_authz.py::test_invitation_email_must_match PASSED             [ 11%]
+tests/test_authz.py::test_existing_user_can_accept_an_invitation PASSED  [ 12%]
+tests/test_authz.py::test_login_issues_a_token_and_rejects_bad_password PASSED [ 14%]
+tests/test_authz.py::test_upload_validation_dedup_status_and_cross_client_isolation PASSED [ 15%]
+tests/test_authz.py::test_duplicate_across_firm_is_separate_document PASSED [ 16%]
+tests/test_authz.py::test_invalid_magic_bytes_and_corrupt_pdf_are_rejected PASSED [ 18%]
+tests/test_borderless_invoice.py::test_actual_borderless_invoice_rows_and_currency_prefixed_total PASSED [ 19%]
+tests/test_citations.py::test_original_page_highlights_and_tenant_authorization[01_text_invoice.pdf-application/pdf] PASSED [ 20%]
+tests/test_citations.py::test_original_page_highlights_and_tenant_authorization[03_scanned_invoice.png-image/png] PASSED [ 22%]
+tests/test_config.py::test_project_env_file_is_optional PASSED           [ 23%]
+tests/test_config.py::test_default_loader_reads_project_root_and_process_env_wins PASSED [ 24%]
+tests/test_config.py::test_embedding_provider_and_single_process_worker_settings PASSED [ 25%]
+tests/test_config.py::test_invalid_embedding_provider_is_rejected PASSED [ 27%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[01_Juniper_Transit/01_steel_tax_invoice.pdf-2] PASSED [ 28%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[01_Juniper_Transit/02_timber_handwritten_scan.pdf-2] PASSED [ 29%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[01_Juniper_Transit/03_safety_footwear_invoice.pdf-1] PASSED [ 31%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/01_steel_distributor_invoice.pdf-2] PASSED [ 32%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/02_credit_note_with_original_reference.pdf-1] PASSED [ 33%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/03_manufacturer_registration_scan.pdf-1] PASSED [ 35%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[02_Meridian_Venue_Works/04_GST_sectionwise_invoice_register.pdf-7] PASSED [ 36%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[03_Cedar_Fulfilment/01_cold_chain_service_notice.pdf-2] PASSED [ 37%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[03_Cedar_Fulfilment/02_vendor_agreement_24_pages.pdf-24] PASSED [ 38%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[03_Cedar_Fulfilment/03_mixed_packet_handwritten_receiving_log.pdf-2] PASSED [ 40%]
+tests/test_extraction.py::test_fixture_pdfs_extract_page_by_page[04_OCR_And_Recovery/01_text_invoice.pdf-1] PASSED [ 41%]
+tests/test_extraction.py::test_fixture_raster_images_ocr_or_return_review_flag_when_unavailable[04_OCR_And_Recovery/03_scanned_invoice.png-image/png] PASSED [ 42%]
+tests/test_extraction.py::test_fixture_raster_images_ocr_or_return_review_flag_when_unavailable[04_OCR_And_Recovery/timber_invoice_handwritten_page.png-image/png] PASSED [ 44%]
+tests/test_extraction.py::test_fixture_raster_images_ocr_or_return_review_flag_when_unavailable[04_OCR_And_Recovery/timber_invoice_handwritten_rotated.jpg-image/jpeg] PASSED [ 45%]
+tests/test_extraction.py::test_damaged_pdf_never_produces_successful_extraction PASSED [ 46%]
+tests/test_extraction.py::test_invoice_mismatch_is_reported_without_silent_correction PASSED [ 48%]
+tests/test_extraction.py::test_negative_credit_amount_is_not_changed_to_positive PASSED [ 49%]
+tests/test_extraction.py::test_currency_symbol_without_capture_group_is_parsed PASSED [ 50%]
+tests/test_extraction.py::test_authorized_json_export_and_cross_firm_denial PASSED [ 51%]
+tests/test_members.py::test_member_management_roles_and_immediate_revocation PASSED [ 53%]
+tests/test_members.py::test_member_scope_and_client_assignment_limit PASSED [ 54%]
+tests/test_members.py::test_invitation_listing_and_revocation PASSED     [ 55%]
+tests/test_members.py::test_supabase_anonymous_role_cannot_read_app_tables PASSED [ 57%]
+tests/test_postgres.py::test_skip_locked_claims_another_job PASSED       [ 58%]
+tests/test_postgres.py::test_concurrent_firm_slot_cap PASSED             [ 59%]
+tests/test_postgres.py::test_round_robin_fairness PASSED                 [ 61%]
+tests/test_postgres.py::test_expired_attempt_budget_and_stale_owner PASSED [ 62%]
+tests/test_postgres.py::test_atomic_index_visibility_and_idempotent_processing PASSED [ 63%]
+tests/test_postgres.py::test_live_api_and_background_worker PASSED       [ 64%]
+tests/test_postgres.py::test_concurrent_documents_preserve_both_index_increments PASSED [ 66%]
+tests/test_retrieval.py::test_clause_chunks_preserve_pages_and_neighbor_context PASSED [ 67%]
+tests/test_retrieval.py::test_rrf_combines_lexical_and_vector_rankings PASSED [ 68%]
+tests/test_retrieval.py::test_embeddings_keep_model_identity_and_reject_mixed_vectors PASSED [ 70%]
+tests/test_retrieval.py::test_gemini_embedding_uses_query_format_and_model PASSED [ 71%]
+tests/test_retrieval.py::test_gemini_embedding_without_key_is_unavailable PASSED [ 72%]
+tests/test_retrieval.py::test_embedding_model_initialization_is_single_flight PASSED [ 74%]
+tests/test_retrieval.py::test_api_worker_lifecycle_is_controlled_by_setting PASSED [ 75%]
+tests/test_retrieval.py::test_indexing_keeps_chunks_when_embeddings_are_unavailable PASSED [ 76%]
+tests/test_retrieval.py::test_chat_labels_keyword_only_fallback_when_query_embedding_fails PASSED [ 77%]
+tests/test_retrieval.py::test_extract_route_reindexes_embeddings_from_an_old_model PASSED [ 79%]
+tests/test_retrieval.py::test_conflict_detection_reports_both_document_citations PASSED [ 80%]
+tests/test_retrieval.py::test_chat_ready_document_citation_and_no_answer PASSED [ 81%]
+tests/test_retrieval.py::test_call_gemini_uses_default_model PASSED      [ 83%]
+tests/test_retrieval.py::test_chat_returns_explicit_extractive_fallback_on_gemini_failure[invalid-key] PASSED [ 84%]
+tests/test_retrieval.py::test_chat_returns_explicit_extractive_fallback_on_gemini_failure[timeout] PASSED [ 85%]
+tests/test_retrieval.py::test_chat_filters_unretrieved_gemini_citation_ids PASSED [ 87%]
+tests/test_retrieval.py::test_chat_history_cross_firm_is_denied PASSED   [ 88%]
+tests/test_retrieval.py::test_repeat_chat_cache_hit_and_document_removal_invalidation PASSED [ 89%]
+tests/test_retrieval.py::test_original_document_link_is_tenant_authorized PASSED [ 90%]
+tests/test_search_cache.py::test_cache_key_is_tenant_scoped_and_index_versioned PASSED [ 92%]
+tests/test_search_cache.py::test_cache_enforces_lru_bound_and_ttl PASSED [ 93%]
+tests/test_worker.py::test_transient_failure_retries_then_recovers PASSED [ 94%]
+tests/test_worker.py::test_extraction_is_idempotent_on_retry PASSED      [ 96%]
+tests/test_worker.py::test_stale_processing_lease_is_reclaimed PASSED    [ 97%]
+tests/test_worker.py::test_corrupt_document_fails_boundedly_without_blocking PASSED [ 98%]
+tests/test_worker.py::test_per_firm_claim_cap PASSED                     [100%]
+
+============================== warnings summary ===============================
+..\.venv-local\lib\site-packages\fastapi\telemetry\_api.py:10
+  D:\practice-desk\practice-desk\.venv-local\lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+..\.venv-local\lib\site-packages\fastapi\testclient.py:1
+  D:\practice-desk\practice-desk\.venv-local\lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_demo_scenarios.py::test_seven_real_fixture_demo_groups
+  D:\practice-desk\practice-desk\.venv-local\lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+tests/test_demo_scenarios.py::test_seven_real_fixture_demo_groups
+tests/test_authz.py::test_invalid_magic_bytes_and_corrupt_pdf_are_rejected
+  D:\practice-desk\practice-desk\backend\app\api.py:507: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    data, content_type, page_count = await validator.read_and_validate(upload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== PASSES ====================================
+_____________________ test_seven_real_fixture_demo_groups _____________________
+---------------------------- Captured stderr setup ----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 4126e8402edb, create identity and client workspace schema
+INFO  [alembic.runtime.migration] Running upgrade  -> 4126e8402edb, create identity and client workspace schema
+INFO  [alembic.runtime.migration] Running upgrade 4126e8402edb -> c37aaaa7c3e3, add upload documents
+INFO  [alembic.runtime.migration] Running upgrade 4126e8402edb -> c37aaaa7c3e3, add upload documents
+INFO  [alembic.runtime.migration] Running upgrade c37aaaa7c3e3 -> 82a8eb43c224, add extraction outputs
+INFO  [alembic.runtime.migration] Running upgrade c37aaaa7c3e3 -> 82a8eb43c224, add extraction outputs
+INFO  [alembic.runtime.migration] Running upgrade 82a8eb43c224 -> b52f3564d4ad, add processing jobs
+INFO  [alembic.runtime.migration] Running upgrade 82a8eb43c224 -> b52f3564d4ad, add processing jobs
+INFO  [alembic.runtime.migration] Running upgrade b52f3564d4ad -> afdad2900274, add retrieval chunks and chat
+INFO  [alembic.runtime.migration] Running upgrade b52f3564d4ad -> afdad2900274, add retrieval chunks and chat
+INFO  [alembic.runtime.migration] Running upgrade afdad2900274 -> ba913f120a55, Keep app data behind the backend when deployed on Supabase.
+INFO  [alembic.runtime.migration] Running upgrade afdad2900274 -> ba913f120a55, Keep app data behind the backend when deployed on Supabase.
+---------------------------- Captured stdout call -----------------------------
+A6_RESULT={"scenario": 1, "name": "Extraction and OCR", "status": "PASS", "output": {"text_rows": 3, "reported_total": "11890.00", "scan_words": 50, "scan_structured_rows": 3, "scan_reported_total": "3250.00", "timber_review_words": 61, "embedding_dimensions": 384, "limitation": "OCR scan row reconstruction and handwritten accuracy require review"}}
+A6_RESULT={"scenario": 2, "name": "Buried clause and no answer", "status": "PASS", "output": {"source_page": 13, "clause": "erature-controlled shipment, a remedy request must be received within 14 calendar days after the scheduled delivery date. This specific rule overrides the standard shipment deadlin", "unanswered": "Not found in the indexed documents.", "mode": "extractive"}}
+A6_RESULT={"scenario": 3, "name": "Upload, dedup and damaged file", "status": "PASS", "output": {"query_during_upload": "MISS", "new_status_before": "Queued", "new_search_citations": 2, "duplicate_documents": 1, "bad_file_http": 422}}
+A6_RESULT={"scenario": 4, "name": "Retry and stale recovery", "status": "PASS", "output": {"injected_first_attempt": "Queued", "recovered_attempt": 2, "stale_reclaimed": 1, "extraction_records": 1, "fairness_evidence": "test_postgres::test_round_robin_fairness and concurrent slot cap in the same full suite"}}
+A6_RESULT={"scenario": 5, "name": "Cache invalidation", "status": "PASS", "output": {"first": "MISS", "repeat": "HIT", "after_index_update": "MISS", "after_delete": "MISS"}}
+A6_RESULT={"scenario": 6, "name": "Tenant isolation and steel evidence", "status": "PASS", "output": {"juniper_answer": "Evidence: TAX INVOICE / DELIVERY CHALLAN NST-441 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 2 of 2 SUPPLIER / BILLED FROM Legal name: Northforge Steelworks GSTIN sample: 05DEMOX0441J1ZX Branch: Unit 44 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: NST-441 PO / Original invoice: PO-NST-441 Ack / shipment: DEMO-ACK-NST-441 Delivery  | TAX INVOICE / DELIVERY CHALLAN NST-441 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 1 of 2 SUPPLIER / BILLED FROM Legal name: Northforge Steelworks GSTIN sample: 05DEMOX0441J1ZX Branch: Unit 44 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: NST-441 PO / Original invoice: PO-NST-441 Ack / shipment: DEMO-ACK-NST-441 Delivery  | Dispatch notes: match the SKU and lot against the delivery receipt. The forklift crew recorded the cartons under the manifest reference shown above. This copy covers only the items listed on this page; do not use the page subtotal as the invoice total. Control copy: supplier and delivery details repeat on each continuation page to support matching detached pages.", "meridian_answer": "Evidence: TAX INVOICE / DELIVERY CHALLAN RM-071 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 2 of 2 SUPPLIER / BILLED FROM Legal name: Rivetlane Metals Distribution GSTIN sample: 05DEMOX0071R1ZX Branch: Unit 41 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: RM-071 PO / Original invoice: PO-RM-071 Ack / shipment: DEMO-ACK-RM-071 Deliv | TAX INVOICE / DELIVERY CHALLAN RM-071 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 1 of 2 SUPPLIER / BILLED FROM Legal name: Rivetlane Metals Distribution GSTIN sample: 05DEMOX0071R1ZX Branch: Unit 41 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: RM-071 PO / Original invoice: PO-RM-071 Ack / shipment: DEMO-ACK-RM-071 Deliv | Dispatch notes: match the SKU and lot against the delivery receipt. The forklift crew recorded the cartons under the manifest reference shown above. This copy covers only the items listed on this page; do not use the page subtotal as the invoice total. Control copy: supplier and delivery details repeat on each continuation page to support matching detached pages.", "unassigned_http": 403, "cross_firm_http": 404, "query_while_foreign_processing": "PASS"}}
+A6_RESULT={"scenario": 7, "name": "Citation and member access", "status": "PASS", "output": {"highlight_boxes": 63, "original_page_http": 200, "before_assignment": 403, "after_assignment": 200, "after_removal": 404}}
+_ test_original_page_highlights_and_tenant_authorization[01_text_invoice.pdf-application/pdf] _
+---------------------------- Captured stdout call -----------------------------
+CITATION_VIEWER=PASS; type=application/pdf; page=1; highlights=63; unauthorized=401/403/404; deleted=404
+_ test_original_page_highlights_and_tenant_authorization[03_scanned_invoice.png-image/png] _
+---------------------------- Captured stdout call -----------------------------
+CITATION_VIEWER=PASS; type=image/png; page=1; highlights=48; unauthorized=401/403/404; deleted=404
+____________ test_member_management_roles_and_immediate_revocation ____________
+---------------------------- Captured stdout call -----------------------------
+MEMBER_ROLES=PASS; escalation=403; owner/self protected; removal revokes existing session=404
+________________ test_member_scope_and_client_assignment_limit ________________
+---------------------------- Captured stdout call -----------------------------
+MEMBER_TENANT_SCOPE=PASS; client multi-workspace assignment=409
+___________________ test_invitation_listing_and_revocation ____________________
+---------------------------- Captured stdout call -----------------------------
+INVITATION_REVOKE=PASS; replay=404; listing contains no invitation secret
+_____________ test_supabase_anonymous_role_cannot_read_app_tables _____________
+---------------------------- Captured stdout call -----------------------------
+SUPABASE_RLS=PASS; anon role sees zero app rows even with SELECT grant
+_____________________ test_skip_locked_claims_another_job _____________________
+---------------------------- Captured stdout call -----------------------------
+SKIP_LOCKED=PASS; locked job bypassed by independent connection
+________________________ test_concurrent_firm_slot_cap ________________________
+---------------------------- Captured stdout call -----------------------------
+PER_FIRM_CONCURRENT_CAP=PASS; two workers, one active slot
+__________________________ test_round_robin_fairness __________________________
+---------------------------- Captured stdout call -----------------------------
+PER_FIRM_FAIRNESS=PASS; both eligible firms serviced
+_________________ test_expired_attempt_budget_and_stale_owner _________________
+---------------------------- Captured stdout call -----------------------------
+STALE_OWNER_FENCE=PASS; exhausted stale lease fails boundedly
+___________ test_atomic_index_visibility_and_idempotent_processing ____________
+---------------------------- Captured stdout call -----------------------------
+ATOMIC_INDEX_FLIP=PASS; IDEMPOTENT_REPROCESS=PASS
+_____________________ test_live_api_and_background_worker _____________________
+---------------------------- Captured stdout call -----------------------------
+POSTGRES_API_WORKER=PASS; upload=202; background status=Ready; health=200
+__________ test_concurrent_documents_preserve_both_index_increments ___________
+---------------------------- Captured stdout call -----------------------------
+CONCURRENT_INDEX_INCREMENTS=PASS; version advanced by 2
+================= 77 passed, 5 warnings in 949.32s (0:15:49) ==================

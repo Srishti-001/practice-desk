@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: practice-desk-api
+    runtime: docker
+    repo: https://github.com/Srishti-001/practice-desk
+    branch: main
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PRACTICE_DESK_SECRET_KEY
+        generateValue: true
+      - key: PRACTICE_DESK_STORAGE_DIR
+        value: /data/uploads
+      - key: TESSERACT_CMD
+        value: /usr/bin/tesseract
+      - key: FASTEMBED_CACHE_PATH
+        value: /opt/fastembed
+      - key: EMBEDDING_PROVIDER
+        value: local
+      - key: WORKER_IN_API_PROCESS
+        value: "true"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+

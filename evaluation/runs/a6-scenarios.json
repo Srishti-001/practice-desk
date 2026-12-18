@@ -1,0 +1,87 @@
+[
+  {
+    "scenario": 1,
+    "name": "Extraction and OCR",
+    "status": "PASS",
+    "output": {
+      "text_rows": 3,
+      "reported_total": "11890.00",
+      "scan_words": 50,
+      "scan_structured_rows": 3,
+      "scan_reported_total": "3250.00",
+      "timber_review_words": 61,
+      "embedding_dimensions": 384,
+      "limitation": "OCR scan row reconstruction and handwritten accuracy require review"
+    }
+  },
+  {
+    "scenario": 2,
+    "name": "Buried clause and no answer",
+    "status": "PASS",
+    "output": {
+      "source_page": 13,
+      "clause": "erature-controlled shipment, a remedy request must be received within 14 calendar days after the scheduled delivery date. This specific rule overrides the standard shipment deadlin",
+      "unanswered": "Not found in the indexed documents.",
+      "mode": "extractive"
+    }
+  },
+  {
+    "scenario": 3,
+    "name": "Upload, dedup and damaged file",
+    "status": "PASS",
+    "output": {
+      "query_during_upload": "MISS",
+      "new_status_before": "Queued",
+      "new_search_citations": 2,
+      "duplicate_documents": 1,
+      "bad_file_http": 422
+    }
+  },
+  {
+    "scenario": 4,
+    "name": "Retry and stale recovery",
+    "status": "PASS",
+    "output": {
+      "injected_first_attempt": "Queued",
+      "recovered_attempt": 2,
+      "stale_reclaimed": 1,
+      "extraction_records": 1,
+      "fairness_evidence": "test_postgres::test_round_robin_fairness and concurrent slot cap in the same full suite"
+    }
+  },
+  {
+    "scenario": 5,
+    "name": "Cache invalidation",
+    "status": "PASS",
+    "output": {
+      "first": "MISS",
+      "repeat": "HIT",
+      "after_index_update": "MISS",
+      "after_delete": "MISS"
+    }
+  },
+  {
+    "scenario": 6,
+    "name": "Tenant isolation and steel evidence",
+    "status": "PASS",
+    "output": {
+      "juniper_answer": "Evidence: TAX INVOICE / DELIVERY CHALLAN NST-441 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 2 of 2 SUPPLIER / BILLED FROM Legal name: Northforge Steelworks GSTIN sample: 05DEMOX0441J1ZX Branch: Unit 44 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: NST-441 PO / Original invoice: PO-NST-441 Ack / shipment: DEMO-ACK-NST-441 Delivery  | TAX INVOICE / DELIVERY CHALLAN NST-441 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 1 of 2 SUPPLIER / BILLED FROM Legal name: Northforge Steelworks GSTIN sample: 05DEMOX0441J1ZX Branch: Unit 44 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: NST-441 PO / Original invoice: PO-NST-441 Ack / shipment: DEMO-ACK-NST-441 Delivery  | Dispatch notes: match the SKU and lot against the delivery receipt. The forklift crew recorded the cartons under the manifest reference shown above. This copy covers only the items listed on this page; do not use the page subtotal as the invoice total. Control copy: supplier and delivery details repeat on each continuation page to support matching detached pages.",
+      "meridian_answer": "Evidence: TAX INVOICE / DELIVERY CHALLAN RM-071 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 2 of 2 SUPPLIER / BILLED FROM Legal name: Rivetlane Metals Distribution GSTIN sample: 05DEMOX0071R1ZX Branch: Unit 41 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: RM-071 PO / Original invoice: PO-RM-071 Ack / shipment: DEMO-ACK-RM-071 Deliv | TAX INVOICE / DELIVERY CHALLAN RM-071 | 02 DEC 2026 | INR | printed training specimen FICTIONAL QA SAMPLE | ACCOUNTS DOCUMENTS Page 1 of 2 SUPPLIER / BILLED FROM Legal name: Rivetlane Metals Distribution GSTIN sample: 05DEMOX0071R1ZX Branch: Unit 41 / Fictional Trade Park Supply location: Demo District 000000 Email: dispatch@fixture.example Document series: TRAINING / NO LIVE REGISTRY REFERENCE / DISPATCH Document no.: RM-071 PO / Original invoice: PO-RM-071 Ack / shipment: DEMO-ACK-RM-071 Deliv | Dispatch notes: match the SKU and lot against the delivery receipt. The forklift crew recorded the cartons under the manifest reference shown above. This copy covers only the items listed on this page; do not use the page subtotal as the invoice total. Control copy: supplier and delivery details repeat on each continuation page to support matching detached pages.",
+      "unassigned_http": 403,
+      "cross_firm_http": 404,
+      "query_while_foreign_processing": "PASS"
+    }
+  },
+  {
+    "scenario": 7,
+    "name": "Citation and member access",
+    "status": "PASS",
+    "output": {
+      "highlight_boxes": 63,
+      "original_page_http": 200,
+      "before_assignment": 403,
+      "after_assignment": 200,
+      "after_removal": 404
+    }
+  }
+]
