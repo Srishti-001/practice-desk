@@ -1,5 +1,13 @@
 # Backend Docker and Render deployment
 
+Verified hosted API: https://practice-desk-api-f536.onrender.com
+API docs: https://practice-desk-api-f536.onrender.com/docs
+
+The Render service is live on the free plan. The local frontend currently uses
+this API. Local Docker was verified and then stopped to avoid competing queue
+workers with separate upload storage. For simultaneous local/cloud use,
+configure separate databases or implement shared object storage first.
+
 ## Run on this device
 
 From the repository root:

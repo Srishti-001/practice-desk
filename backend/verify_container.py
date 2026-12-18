@@ -4,6 +4,7 @@ from pathlib import Path
 import secrets
 import time
 import uuid
+import sys
 
 import httpx
 
@@ -11,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     result = {}
-    with httpx.Client(base_url='http://127.0.0.1:8003', trust_env=False, timeout=60) as client:
+    base_url = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8003'
+    is_hosted = base_url.startswith('https://')
+    with httpx.Client(base_url=base_url, trust_env=False, timeout=60) as client:
         deadline = time.monotonic() + 120
         while time.monotonic() < deadline:
             try:
@@ -66,8 +69,27 @@ def main():
         duplicate.raise_for_status()
         assert duplicate.json()['documents'][0]['duplicate']
         result['deduplication'] = 'PASS'
-    (ROOT/'evaluation/runs/docker-local.json').write_text(json.dumps(result,indent=2))
-    print('DOCKER_LOCAL=' + json.dumps(result))
+        if is_hosted:
+            response = client.post(prefix+'/chat', headers=headers, json={'query':'Invoice total amount due','document_id':document,'top_k':5})
+            response.raise_for_status()
+            chat = response.json()
+            result['chat_http'] = response.status_code
+            result['retrieval_mode'] = chat['retrieval_mode']
+            result['answer_mode'] = chat['mode']
+            assert chat['citations']
+            citation = chat['citations'][0]['chunk_id']
+            response = client.get(prefix+'/citations/'+citation, headers=headers)
+            response.raise_for_status()
+            result['highlight_boxes'] = len(response.json()['boxes'])
+            assert result['highlight_boxes'] > 0
+            response = client.get(prefix+'/citations/'+citation+'/page', headers=headers)
+            response.raise_for_status()
+            assert response.content.startswith(b'\x89PNG')
+            result['citation_page_http'] = response.status_code
+            result['base_url'] = base_url
+
+    (ROOT / ('evaluation/runs/render-live.json' if is_hosted else 'evaluation/runs/docker-local.json')).write_text(json.dumps(result,indent=2))
+    print('DEPLOYMENT_VERIFICATION=' + json.dumps(result))
 
 if __name__=='__main__':
     try: main()

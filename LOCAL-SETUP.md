@@ -2,10 +2,19 @@
 
 ## Current Docker setup
 
-The backend currently runs in Docker at http://127.0.0.1:8003.
+The verified hosted backend is https://practice-desk-api-f536.onrender.com.
+The local frontend currently targets this Render URL. Start `start-frontend.cmd`
+and open http://127.0.0.1:5173 to use it. The local Docker container is stopped
+so its worker does not compete with Render for jobs in the shared database.
+Use a separate development database if running both environments together.
+
+## Optional local Docker backend
+
+The optional local Docker backend uses http://127.0.0.1:8003.
 Start it with `docker compose -f compose.backend.yml up -d --build`.
 Start the frontend with `start-frontend.cmd`, then open http://127.0.0.1:5173.
-The frontend's private environment file currently points to port 8003.
+To use local Docker instead, set the frontend API base URL to port 8003 and
+restart Vite. Stop the cloud worker or use a separate development database.
 See `deploy/DOCKER_RENDER.md` for restart and Render instructions.
 
 ## Optional native setup

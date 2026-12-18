@@ -1,0 +1,17 @@
+{
+  "health_http": 200,
+  "upload_http": 202,
+  "worker_status": "Ready",
+  "ocr_method": "ocr",
+  "ocr_words": 49,
+  "invoice_rows": 3,
+  "original_bytes_preserved": true,
+  "unauthenticated_http": 401,
+  "deduplication": "PASS",
+  "chat_http": 200,
+  "retrieval_mode": "hybrid",
+  "answer_mode": "extractive",
+  "highlight_boxes": 48,
+  "citation_page_http": 200,
+  "base_url": "https://practice-desk-api-f536.onrender.com"
+}

@@ -1,5 +1,9 @@
 # Practice Desk
 
+Hosted backend: https://practice-desk-api-f536.onrender.com
+API docs: https://practice-desk-api-f536.onrender.com/docs
+
+
 Current local Docker backend: `docker compose -f compose.backend.yml up -d --build`.
 API: http://127.0.0.1:8003. See [Docker and Render setup](deploy/DOCKER_RENDER.md).
 The configured Render Blueprint deploys the backend only on the free demo plan;
@@ -209,12 +213,11 @@ Demo credentials are environment-configurable. Do not publish real passwords.
 ## Known limitations
 
 - Tesseract OCR was verified for scanned and handwritten fixtures in A1.
-- PostgreSQL/pgvector runtime was not verified locally.
+- PostgreSQL was verified against Supabase; pgvector is not used.
 - Gemini was verified with a live key in the previous local evaluation.
 - Cache is process-local.
-- Live hosting is not claimed.
-- No original PDF/image citation link endpoint or highlighted crop is present
-  in the current M7 UI.
+- The Render backend is live and verified; free-plan original uploads are temporary.
+- Authorized citations open the original page with passage highlights.
 - OCR confidence is an indicator, not a measure of transcription accuracy;
   low-confidence and unreadable handwriting still require human review.
 

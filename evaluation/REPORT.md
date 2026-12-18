@@ -1,3 +1,4 @@
+> Hosted backend LIVE: https://practice-desk-api-f536.onrender.com
 > Latest verification: A3-A6 COMPLETE. Real PostgreSQL full suite: 77 passed, 5 warnings in 949.32s (0:15:49).
 > All seven agreed A6 scenario groups PASS. Historical blocked/failed attempts
 > below are retained as an audit trail and are superseded by this final run.
@@ -663,3 +664,40 @@ for live status and run the hosted upload/OCR/citation checks.
 The prior local Docker verification and 77-pass PostgreSQL suite remain valid.
 Free-plan uploaded originals remain temporary and local files were not moved
 to the cloud service.
+
+
+## Render deployment LIVE — verified hosted backend
+
+Public API: https://practice-desk-api-f536.onrender.com
+API docs: https://practice-desk-api-f536.onrender.com/docs
+Workspace: user-confirmed My Workspace. Free Docker web service in Singapore.
+Service: srv-dcii586gekts73f4la4g. Deploy: dep-dcii6oqfngtc73e1nkrg,
+status live, source commit 7ea495a. The first deploy failed before the
+private environment settings were supplied. After the user saved them
+privately in Render, the subsequent deployment became live.
+
+Real hosted fixture output: health_http=200; upload_http=202;
+worker_status=Ready; ocr_method=ocr; ocr_words=49; invoice_rows=3;
+original_bytes_preserved=true; unauthenticated_http=401; deduplication=PASS;
+chat_http=200; retrieval_mode=hybrid; answer_mode=extractive;
+highlight_boxes=48; citation_page_http=200. This exercised the real Supabase
+database, hosted queue worker, baked model, Tesseract and source-page viewer.
+Artifact: evaluation/runs/render-live.json. Reproduce from backend:
+`python verify_container.py https://practice-desk-api-f536.onrender.com`.
+The verifier creates a synthetic account and fixture workspace per run.
+The earlier full suite remains **77 passed, 5 warnings in 949.32s**; these
+are additional hosted probes, not a second full cloud pytest run.
+
+The local frontend now targets Render in its ignored environment file. The
+local Docker container was stopped after cloud startup because both workers
+share one queue but have separate uploaded files. Use separate development
+databases or shared object storage before running both workers together.
+
+On the chosen free plan, originals are temporary and may disappear on
+restart/redeploy/spin-down, while database rows remain. Local originals were
+not copied to Render; re-upload demo fixtures to the hosted service.
+Handwritten accuracy, independent 173-row reconciliation and live Gemini
+answer quality remain UNVERIFIED. The service is direct-created through
+Render's integration; render.yaml is a matching reference, not a live adopted
+Blueprint. Documentation-only commits use [skip render] to preserve the
+verified deploy and its temporary uploads.
