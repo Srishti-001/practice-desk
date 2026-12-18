@@ -983,3 +983,33 @@ this final run also reverified all member-management checks.
 Remaining limitations: handwritten character accuracy and independent
 173-row register reconciliation are UNVERIFIED. Live Gemini answer quality
 and Docker deployment are not established by this extractive-answer run.
+
+
+## GitHub publication and local Docker verification
+
+Repository: https://github.com/Srishti-001/practice-desk (main). Initial
+reviewed commit pushed successfully: 1e84ba7. The staged-file scan found no
+configured secret values; .env, local data and dependency environments are
+ignored. Git attributes preserve all binary fixtures byte-for-byte.
+
+Local backend Docker build and startup passed. URL: http://127.0.0.1:8003;
+API docs: /docs. Docker health=healthy. Actual verification output:
+health_http=200; upload_http=202; worker_status=Ready; ocr_method=ocr;
+ocr_words=49; invoice_rows=3; original_bytes_preserved=true;
+unauthenticated_http=401; deduplication=PASS.
+The image's model produced 384-dimensional vectors with networking disabled;
+runtime UID=10001; /app/.env absent. One observed container memory sample was
+255.6 MiB; this is not a peak-memory guarantee for Render's free tier.
+The source verification artifact is evaluation/runs/docker-local.json.
+
+The local frontend now points privately to port 8003. Local uploads use a
+Docker named volume. Container dependencies resolved under Linux/Python 3.12;
+the 77-pass PostgreSQL suite was the earlier Windows/Python 3.10 run. The
+container was verified through real API/OCR/worker probes, not a second full
+Linux pytest suite.
+
+Render's backend-only free-plan Blueprint is prepared in render.yaml with
+health check /health. Actual Render deployment is UNVERIFIED and pending
+account connection. No paid resources are authorized. On the chosen free
+plan uploads are temporary; existing Windows/local-Docker originals are
+not copied to Render. Re-upload demo fixtures on the hosted service.

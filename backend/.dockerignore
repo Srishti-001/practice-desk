@@ -7,3 +7,4 @@ tests/
 ui_server.py
 prepare_ui_check.py
 verify.py
+verify_container.py

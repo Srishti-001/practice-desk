@@ -1,0 +1,11 @@
+{
+  "health_http": 200,
+  "upload_http": 202,
+  "worker_status": "Ready",
+  "ocr_method": "ocr",
+  "ocr_words": 49,
+  "invoice_rows": 3,
+  "original_bytes_preserved": true,
+  "unauthenticated_http": 401,
+  "deduplication": "PASS"
+}

@@ -1,5 +1,18 @@
 # Run on this Windows device
 
+## Current Docker setup
+
+The backend currently runs in Docker at http://127.0.0.1:8003.
+Start it with `docker compose -f compose.backend.yml up -d --build`.
+Start the frontend with `start-frontend.cmd`, then open http://127.0.0.1:5173.
+The frontend's private environment file currently points to port 8003.
+See `deploy/DOCKER_RENDER.md` for restart and Render instructions.
+
+## Optional native setup
+
+If switching back to the native backend below, set the frontend API base URL
+back to http://127.0.0.1:8001 and restart Vite.
+
 Double-click `start-backend.cmd` and `start-frontend.cmd` in this folder.
 Keep both terminal windows open, then open http://127.0.0.1:5173.
 To stop, press Ctrl+C in each terminal.

@@ -1,5 +1,10 @@
 # Practice Desk
 
+Current local Docker backend: `docker compose -f compose.backend.yml up -d --build`.
+API: http://127.0.0.1:8003. See [Docker and Render setup](deploy/DOCKER_RENDER.md).
+The configured Render Blueprint deploys the backend only on the free demo plan;
+uploaded originals on that hosted plan are temporary.
+
 Practice Desk is a multi-tenant document intelligence prototype for accounting
 firms. It provides authentication, firm/client workspaces, document uploads,
 background processing, extraction, indexed retrieval and cited chat.
