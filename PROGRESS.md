@@ -1013,3 +1013,28 @@ health check /health. Actual Render deployment is UNVERIFIED and pending
 account connection. No paid resources are authorized. On the chosen free
 plan uploads are temporary; existing Windows/local-Docker originals are
 not copied to Render. Re-upload demo fixtures on the hosted service.
+
+
+## Render service created — private environment configuration pending
+
+Created a single free Docker web service in the user-confirmed My Workspace:
+https://practice-desk-api-f536.onrender.com
+Dashboard environment page:
+https://dashboard.render.com/web/srv-dcii586gekts73f4la4g/env
+Service ID: srv-dcii586gekts73f4la4g. Region: Singapore.
+Repository: Srishti-001/practice-desk, branch main, source commit 7ea495a.
+Docker context ./backend, Dockerfile ./backend/Dockerfile, health path /health,
+plan free. No paid resources, extra database or separate worker were created.
+The service was created directly through Render's integration; render.yaml
+is a matching reference, not an adopted/managed live Blueprint.
+
+Creation and image build were observed, but deployment health and real hosted
+API/worker probes remain UNVERIFIED pending DATABASE_URL and
+PRACTICE_DESK_SECRET_KEY being set privately in Render's Environment page.
+The user was asked to copy the corresponding private local values there and
+choose Save, rebuild, and deploy. No secret values were sent in chat or placed
+in the service-creation arguments. Once saved, inspect the new deploy ID, wait
+for live status and run the hosted upload/OCR/citation checks.
+The prior local Docker verification and 77-pass PostgreSQL suite remain valid.
+Free-plan uploaded originals remain temporary and local files were not moved
+to the cloud service.
