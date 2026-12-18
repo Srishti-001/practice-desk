@@ -155,7 +155,8 @@ export default function App() {
   async function createClientWorkspace(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!token || !activeFirm) return;
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const name = String(form.get("name") ?? "").trim();
     if (!name) return;
     try {
@@ -163,7 +164,7 @@ export default function App() {
       setClients((current) => [...current, workspace]);
       setActiveClient(workspace);
       setNotice(`Created client workspace ${workspace.name}`);
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (reason) {
       handleError(reason);
     }
